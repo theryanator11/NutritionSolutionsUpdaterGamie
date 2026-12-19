@@ -1,4 +1,0 @@
-# Optional for source-only installs. The complete ZIP already includes these.
-openpyxl==3.1.5
-et-xmlfile==2.0.0
-xlrd==2.0.1
