@@ -1,0 +1,114 @@
+MEAL FILE UPDATER
+One Excel workbook for each patient
+
+WINDOWS SETUP
+1. Right-click the downloaded ZIP and choose Extract All.
+2. Open the extracted folder and double-click Start.cmd. Leave the support
+   folder in place. A small console window stays open while the app runs.
+3. If prompted, install Python 3.10 or newer with Tcl/Tk and the Python
+   launcher, or ask your IT team. Get Python from https://www.python.org/
+   The app includes the Excel readers. No pip commands or Excel installation
+   are needed. On other desktops with Python 3.10+ and Tk, run
+   python3 main.py from the extracted folder.
+
+PRACTICE FIRST
+Cancel the opening file picker. Click Try example and Update patient files.
+Choose Try day 2, then Update patient files again. Click Open folder.
+
+Day 1 creates two files. Day 2 adds a third patient, updates Avery's meal
+history and leaves Morgan's file unchanged. Avery now has three rows.
+Exit example returns to your settings. Practice files contain fictional data
+and are kept in a separate temporary folder.
+
+DAILY USE
+1. Save the full, updated delivery workbook. Close any patient files in Excel.
+2. Double-click Start.cmd. Select the saved master workbook when prompted.
+3. Check Patient folder. The default is a folder named Patient files beside
+   the first workbook. Use Change folder to choose your approved private
+   destination. The app remembers this folder after a successful update.
+4. Leave Delivery dates on All dates for the full history. To start on
+   October 18, 2026, choose Set dates, enter 10/18/2026 in Start date and
+   leave End date empty. These limits include the dates you enter.
+   The app remembers both limits. A fixed end date excludes future days.
+5. Check the preview. If there are warnings, open View details to find the
+   worksheet and row numbers. Click Update patient files, then Open folder.
+   If all files are current, the update button stays disabled.
+
+WHAT GOES INTO THE FILES
+The app reads visible monthly tabs in .xls, .xlsx and .xlsm workbooks.
+It looks for Location, # Meals, Date and Status in the first 50 rows.
+It ignores blank templates, hidden tabs and unrelated tabs. Excel row filters
+and hidden rows do not limit the results. Select dates in the app itself.
+
+Each workbook has one Excel table with four columns in the following order.
+Name comes from the full Location value, followed by # Meals, Date and Status.
+The app uses Date, not Actual Start. It keeps all delivery statuses, including
+failed and rejected deliveries. If Order Type is present, the app accepts
+Delivery, Deliver, Drop-off, Deliveries or a blank type. It leaves out pickups
+and other order types. Addresses, drivers and times are omitted. Meal counts
+and dates are Excel numbers and dates when recognized. Text dates use US
+month/day/year or year-month-day order. Formulas need saved results.
+The app never runs macros.
+
+CHECKING THE RESULTS
+The master workbook is the source of truth. Use a cumulative workbook with
+the entire period you want in each file. Repeating an import will not append
+duplicates. Corrected values replace old values. Multiple rows for one day
+are kept. Identical rows already in the master stay in the output and are
+flagged for review. The app asks before replacing a shorter history. For a
+different date range, use another folder to keep the original set intact.
+
+The app groups by full Location, ignoring case, extra spaces and spacing
+around commas. Patients with the same last name or street can still have
+separate files. If a Patient ID, Client ID, Customer ID or Recipient ID is
+available, use a consistent unique ID for every delivery. An ID adds a
+short code to the filename. No ID column is added to the Excel table.
+Patients with identical full names and no ID may be indistinguishable.
+Verify these cases before relying on the exports.
+
+View details lists rows that need attention. Address-only locations and blank
+names are skipped. A missing date, conflicting identity, or one name with
+multiple addresses and no ID can hold a patient's file for review. Missing
+or unusual meal counts and blank statuses are preserved and flagged. Correct
+the master workbook, save it, and choose it again to refresh the preview.
+
+Existing files with no eligible patient match stay in the folder unchanged.
+Review unmatched files before using this folder as a current patient list.
+Keep manual notes in a separate location. An unrelated or manually re-saved
+file can block an update. Back it up outside the folder before trying again.
+If a file is locked, close it in Excel, reselect the master and retry. Each
+file is saved separately. A failed file does not undo successful ones.
+
+PRIVACY
+Patient names appear in filenames and the workbooks are not encrypted by
+this app. Use an approved, access-restricted folder. Check any automatic
+sync or backup settings. This app sends no data over the network. It saves
+folder paths and date limits in the current user's local preferences.
+Use trusted workbooks only. Keep the original master and regular backups.
+
+
+SOURCE FILES
+Start at main.py. Keep these files together in the same folder.
+
+main.py           Finds the included libraries and starts the desktop app.
+interface.py      Contains the window, file picker, preview and progress bar.
+excel_reader.py   Reads the master workbook and checks patient information.
+excel_writer.py   Formats each patient's table and checks file integrity.
+models.py         Defines patient records, dates and file naming rules.
+updater.py        Plans changes and safely saves new and updated files.
+settings.py       Saves the folder paths and date range for the next session.
+practice.py       Creates fictional records for the two-day example.
+test_updater.py   Runs the regression tests inside temporary folders.
+
+For VS Code, open the extracted folder, choose a Python 3.10+ interpreter
+with Tk and run main.py. To run the tests, use python test_updater.py.
+The included support folder holds the Excel libraries and their licenses.
+
+If you downloaded only the Python source files, put all of them and
+requirements.txt in one folder. Run the following commands there.
+
+    python -m pip install -r requirements.txt
+    python main.py
+
+The complete ZIP works offline without pip. The updater recognizes workbooks
+generated by the previous single-file version and keeps its saved settings.
